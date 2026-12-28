@@ -1,56 +1,28 @@
-# Bölme Macerası · v1.0
+# Elif’in Matematik Macerası · v2.0
 
-4. sınıf öğrencileri için Türkçe, statik, mobil uyumlu bölme öğretimi. Üyelik, sunucu, API, takip kodu veya harici kütüphane yoktur.
+4. sınıf öğrencileri için Türkçe, statik, mobil uyumlu matematik öğretimi.
+Canlı uygulama: https://tevrizci.github.io/bolme-macerasi/
 
-## İçerik
+## v2.0 yenilikleri
 
-- 8 konu: eşit paylaştırma, çarpım tablosu, iki basamaklı bölme, kalanlı bölme, üç basamaklı bölme, bölümde sıfır, iki basamaklı bölen, hikâyeli problemler.
-- Dikey bölme tahtası, her basamağın bölme–çarpma–çıkarma–indirme adımı.
-- İpucu ve cesaretlendirici hata geribildirimi.
-- Türkçe sesli anlatım (tarayıcı Web Speech API ve cihazda bulunan sesler).
-- Sınırsız rastgele sorular, kendi bölme işlemini girme (1–9999 / 1–99).
-- Her konu için en iyi 1–3 yıldız, en fazla 24 toplam; hatalı denemeleri işlem aşamasına göre sayan ilerleme ekranı. Kendi özel işlemleri toplam yıldızı artırmaz.
-- LocalStorage ve Service Worker ile yerel kayıt ve çevrimdışı kullanım.
+- İlk sürümdeki sekiz bölme konusu ve dikey bölme motoru korundu.
+- Toplama, çıkarma, çarpma ve eksik sayıyı bulma konuları eklendi (12 konu, 36 yıldız).
+- Veli paneli: bugün, 7 gün, 30 gün raporları; konu gelişimi, hata analizi, son alıştırmalar, konu önerisi, isteğe bağlı günlük hedef.
+- JSON yedekleme ve içe aktarma, CSV rapor dışa aktarma.
+- Önbellek sürümleme ve uygulama içi güncelleme bildirimi; görünür sayfa tekrar açıldığında Service Worker güncelleme kontrolü.
+- Paylaştırma etkinliği, tüm sayfayı yeniden çizmeden ilgili bileşenleri günceller. Sürüm numaralı CSS/JS ve tutarlı çevrimdışı uygulama kabuğu.
+- v1 yerel kayıt anahtarı korunur; v2 geçişi eski yıldızları, hata sayılarını ve tamamlanan soruları taşır. Eski sürüm süre ölçmediği için bu alan boş kalır.
 
-## Hemen çalıştırma
+## Kullanım
 
-ZIP'i aç. `index.html` dosyasına çift tıkla. Bu yöntem uygulama içeriğini çalıştırır, ancak file:// adresinde PWA kurulum ve Service Worker devre dışıdır; yerel depolama tarayıcıya göre değişebilir.
+Telefondan HTTPS adresini aç ve Chrome veya Safari'nin Ana Ekrana Ekle seçeneğini kullan. Çevrimdışı çalışmaya hazır mesajından sonra alıştırmalar internet bağlantısı olmadan çalışabilir. Türkçe sesli anlatım cihaz ve tarayıcı konuşma motoruna bağlıdır.
 
-Gerçek PWA testi için dosyaların bulunduğu klasörde (Python kuruluysa) komut çalıştır:
-```bash
-python -m http.server 8000
-```
-Windows'ta alternatif: `py -m http.server 8000`. Ardından Chrome/Edge üzerinden http://localhost:8000 aç. “Çevrimdışı kullanıma hazır” ibaresini bekle. Tarayıcıda geliştirici araçları → Application → Service Workers / Offline ile çevrimdışı yenilemeyi test edebilirsin. HTTP üzerinden uzak IP ile kullanımda Service Worker çalışmayabilir; localhost ve HTTPS güvenli bağlamdır.
+Veli paneli alt menüde bulunur. Veriler aynı cihazda yerel olarak tutulur. Diğer cihazda görmek için JSON yedek indir ve ikinci cihazın veli panelinde içe aktar; içe aktarma önceki yerel kaydın yerine geçer. Yedek dosyaları kişiseldir, GitHub'a veya kamusal depoya yüklenmemelidir. Veli paneli güvenli kimlik doğrulama veya otomatik uzak eşitleme sağlamaz. Raporlar son 500 tamamlanan soru ile sınırlıdır; hata sayaçları tüm zamanları gösterir. Aktif süre tahmini etkileşimler arasındaki süreyi 60 saniyeyle sınırlayarak hesaplar.
 
-## GitHub Pages ile ücretsiz yayın (henüz yayınlanmadı)
+## Geliştirme
 
-GitHub Free'de Pages, herkese açık depolarda kullanılabilir. Yayınlanan site ziyaretçilere açık olur. Kişisel bilgi veya gerçek öğrenci kayıtlarını depoya ekleme. Bu paket örnek bir uygulamadır, hiçbir öğrenci adı içermez.
+Düz HTML, CSS, JavaScript; backend, veri tabanı, API veya harici kütüphane yoktur. İşlem kayıtları tarayıcıda yereldir. Yerel test için depo kökünde `python -m http.server 8000`, ardından http://localhost:8000 adresini aç. Matematik motoru ve veri geçişi testleri: `node tests/math.test.cjs`.
 
-1. GitHub hesabında yeni bir depo oluştur (ör. `bolme-macerasi`), yayınlamaya hazır olduğunda Public seç.
-2. ZIP'i aç ve **içinden çıkan dosyaları** doğrudan depo köküne yükle (index.html, style.css, app.js, manifest.webmanifest, sw.js, icons/, .nojekyll). ZIP dosyasının kendisini yüklemek yeterli olmaz. .nojekyll gizli dosya olduğundan göründüğünü kontrol et.
-3. Deponun Settings → Pages bölümüne geç.
-4. Build and deployment → Source: Deploy from a branch.
-5. Branch: main; Folder: /(root), Save.
-6. GitHub Actions dağıtımı bittikten sonra aynı sayfadan verilen HTTPS adresini aç. Genellikle https://KULLANICIADI.github.io/bolme-macerasi/ biçimindedir.
-7. İlk yüklemede “Çevrimdışı kullanıma hazır” ibaresini bekle.
+GitHub Pages kaynağı main dalı, /(root) klasörüdür. Yeni sürümde manifest adını, index.html içindeki CSS/JS sürüm sorgularını, app.js VERSION değerini ve sw.js CACHE/ASSETS değerlerini tutarlı şekilde güncelle. `sw.js` dosyasının yolu sabit kalmalı.
 
-Resmî belgeler: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
-## Kurulum
-
-- Android / Chrome: tarayıcı menüsü → Uygulamayı yükle veya Ana ekrana ekle.
-- iPhone / Safari: Paylaş → Ana Ekrana Ekle.
-- Windows / Edge veya Chrome: tarayıcının uygulama yükleme seçeneği.
-
-Sesli anlatım cihazın Türkçe konuşma sesine bağlıdır; internet olmadan ses kullanılamayabilir. Matematik işlemleri, soru üretimi ve yerel kayıt harici servise ihtiyaç duymaz. İlerleme cihaz/tarayıcı bazındadır ve tarayıcı verileri silindiğinde kaybolur. “İlerlemeyi sıfırla” yalnızca bu uygulamanın yerel kaydını siler. Uygulama geliştiricisinin sunucusuna öğrenci bilgisi aktarılmaz; işletim sisteminin konuşma motoru kendi özelliklerine göre çevrimiçi ses kullanabilir.
-
-## Kaynak kodu ve geliştirme
-
-- index.html: uygulama kabuğu
-- style.css: responsive tasarım
-- app.js: konu tanımları, soru üretimi, dikey bölme, geri bildirim, yıldızlar, ses
-- sw.js: Service Worker (yeni sürümde CACHE adını artır)
-- manifest.webmanifest ve icons/: PWA meta verileri
-- tests/math.test.cjs: Node.js ile matematik motoru testi (`node tests/math.test.cjs`)
-
-İlk sürümde otomatik uyarlama yalnızca hata aşamasına göre alıştırma önerir. MEB müfredatının eksiksiz kapsandığı iddiası yoktur. Fiziksel Android/iPhone üzerinde kurulum ve ses doğrulaması yapılmamıştır.
+Fiziksel iOS/Android'de işletim sisteminin ana ekran adı güncellemesi, çevrimdışı kullanım ve konuşma sesi ayrıca test edilmelidir. Cihazda tarayıcı veya uygulama verisini silmek ilerlemeyi de siler.
