@@ -1,5 +1,5 @@
-const CACHE="bolme-macerasi-v3";
-const ASSETS=["./","./index.html","./style.css?v=2","./app.js?v=2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE="bolme-macerasi-v4-learning";
+const ASSETS=["./","./index.html","./style.css?v=3","./app.js?v=3","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./edu.js?v=3","./data/questions.json","./data/countries.json","./data/world.json","./vendor/d3-array.min.js","./vendor/d3-geo.min.js","./vendor/topojson-client.min.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.location.href),{cache:"reload"}))))));
 self.addEventListener("message",event=>{if(event.data?.type==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("bolme-macerasi-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

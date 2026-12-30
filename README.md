@@ -1,9 +1,17 @@
-# Elif’in Matematik Macerası · v2.0
+# Öğrenmeyi Seviyorum · v3.0
 
-4. sınıf öğrencileri için Türkçe, statik, mobil uyumlu matematik öğretimi.
+4. sınıf öğrencileri için Türkçe, statik, mobil uyumlu öğrenme uygulaması.
 Canlı uygulama: https://tevrizci.github.io/bolme-macerasi/
 
-## v2.0 yenilikleri
+## v3.0 yenilikleri
+
+- 7 Fen Bilimleri ve 7 Sosyal Bilgiler konusu; 70 özgün çoktan seçmeli soru, 5 soruluk konu ve 10 soruluk karışık testler, açıklamalı cevaplar.
+- Dünya keşfi: döndürülebilir, yakınlaştırılabilir küresel harita; 250 ülke/bölge kartı ve yaklaşık 177 sınır geometrisi. Küçük bölgeler arama listesinden de seçilebilir. Harita eğitim amaçlıdır.
+- Başkent, kıta, yüzölçümü, bayrak ve kısa keşif notları; cihaz destekliyorsa Türkçe sesli okuma.
+- Veli panelinde ders sonuçları ve keşfedilen yerler; önceki matematik kayıtları ve veri anahtarı korunur.
+- Yeni içerik ve yerel harita kütüphaneleri çevrimdışı önbelleğe dahildir.
+
+## v2.0 özellikleri
 
 - İlk sürümdeki sekiz bölme konusu ve dikey bölme motoru korundu.
 - Toplama, çıkarma, çarpma ve eksik sayıyı bulma konuları eklendi (12 konu, 36 yıldız).
@@ -21,7 +29,7 @@ Veli paneli alt menüde bulunur. Veriler aynı cihazda yerel olarak tutulur. Di�
 
 ## Geliştirme
 
-Düz HTML, CSS, JavaScript; backend, veri tabanı, API veya harici kütüphane yoktur. İşlem kayıtları tarayıcıda yereldir. Yerel test için depo kökünde `python -m http.server 8000`, ardından http://localhost:8000 adresini aç. Matematik motoru ve veri geçişi testleri: `node tests/math.test.cjs`.
+Düz HTML, CSS, JavaScript; backend, uzak veri tabanı veya çalışma anında dış API bağımlılığı yoktur. Harita kütüphaneleri yerel olarak dağıtılır. Kaynaklar ve lisanslar: [data/SOURCES.md](data/SOURCES.md). İşlem kayıtları tarayıcıda yereldir. Yerel test için depo kökünde `python -m http.server 8000`, ardından http://localhost:8000 adresini aç. Matematik motoru ve veri geçişi testleri: `node tests/math.test.cjs` ve `node tests/education.test.cjs`.
 
 GitHub Pages kaynağı main dalı, /(root) klasörüdür. Yeni sürümde manifest adını, index.html içindeki CSS/JS sürüm sorgularını, app.js VERSION değerini ve sw.js CACHE/ASSETS değerlerini tutarlı şekilde güncelle. `sw.js` dosyasının yolu sabit kalmalı.
 

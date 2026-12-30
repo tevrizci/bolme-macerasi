@@ -1,8 +1,8 @@
 {
   "id":"./",
-  "name":"Elif’in Matematik Macerası",
-  "short_name":"Elif Matematik",
-  "description":"4. sınıf için Türkçe adım adım dört işlem ve veli takip uygulaması.",
+  "name":"Öğrenmeyi Seviyorum",
+  "short_name":"Öğreniyorum",
+  "description":"4. sınıf için Türkçe matematik, fen bilimleri, sosyal bilgiler ve dünya keşif uygulaması.",
   "lang":"tr",
   "start_url":"./",
   "scope":"./",

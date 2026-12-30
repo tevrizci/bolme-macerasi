@@ -46,7 +46,7 @@ for(let id=9;id<=12;id++){
   assert.ok(match,p.solution);
   const a=Number(match[1]),b=Number(match[3]),c=Number(match[4]);
   assert.equal(match[2]==="+"?a+b:match[2]==="−"?a-b:match[2]==="×"?a*b:a/b,c);
-  assert.equal(p.steps.at(-1).expected,p.expected);
+  if(id===9||id===10){assert.equal(p.steps.reduce((sum,s,i)=>sum+s.expected*10**i,0),p.expected);assert.ok(p.steps.every(s=>s.expected<=9));}else assert.equal(p.steps.at(-1).expected,p.expected);
   assert.ok(p.steps.every(s=>Number.isInteger(s.expected)&&s.expected>=0));
   if(id!==12)assert.equal(p.expected,c);
   else {
