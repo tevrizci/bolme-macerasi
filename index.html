@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f5ff">
-<meta name="description" content="4. sınıf için Türkçe matematik, fen, sosyal bilgiler ve dünya keşif uygulaması.">
+<meta name="description" content="4. sınıf için Türkçe matematik, Türkçe, fen, sosyal bilgiler ve dünya keşif uygulaması.">
 <title>Öğrenmeyi Seviyorum</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=31">
 <script defer src="./vendor/d3-array.min.js"></script>
 <script defer src="./vendor/d3-geo.min.js"></script>
 <script defer src="./vendor/topojson-client.min.js"></script>
-<script defer src="./edu.js?v=3"></script>
-<script defer src="./app.js?v=3"></script>
+<script defer src="./edu.js?v=31"></script>
+<script defer src="./app.js?v=31"></script>
 </head>
 <body>
 <div class="shell">
@@ -22,6 +22,7 @@
   <div class="header-right"><span class="star-pill" aria-label="Toplam yıldız">★ <b id="totalStars">0</b></span><button class="icon-button" id="soundToggle" aria-label="Sesi aç" aria-pressed="false" title="Sesli anlatım">♪</button></div>
 </header>
 <section id="updateNotice" class="update-notice" role="status" hidden><div><strong>Yeni sürüm hazır</strong><p>İlerlemeni kaybetmeden uygulamayı yenileyebilirsin.</p></div><div class="update-actions"><button class="primary" id="updateNow">Güncelle</button><button class="secondary" id="updateLater">Sonra</button></div></section>
+<section id="installOffer" class="install-offer" hidden><div><strong>Öğrenmeyi Seviyorum'u ana ekranına ekle</strong><p>Uygulamaya daha kolay ulaş.</p></div><button class="primary" id="installOfferBtn">Uygulamayı yükle</button><button class="icon-button" id="dismissInstallOffer" aria-label="Kurulum önerisini kapat">×</button></section>
 <main id="main" tabindex="-1"></main>
 <nav class="nav" aria-label="Ana menü">
 <button data-screen="home" class="nav-item active"><span>⌂</span>Öğren</button>
@@ -30,8 +31,8 @@
 <button data-screen="world" class="nav-item"><span>◎</span>Dünya</button>
 <button data-screen="parent" class="nav-item"><span>⚙</span>Veli paneli</button>
 </nav>
-<footer><span id="offlineStatus">v3.0 · Verilerin bu cihazda kalır</span><button id="installBtn" hidden>Uygulamayı yükle</button></footer>
+<footer><span id="offlineStatus">v3.1 · Verilerin bu cihazda kalır</span><button id="installBtn" hidden>Uygulamayı yükle</button></footer>
 </div>
-<dialog id="installDialog"><h2>Telefona yükle</h2><p>Uygulama HTTPS üzerinden açıldığında Android'de tarayıcı menüsünden “Ana ekrana ekle” veya “Uygulamayı yükle” seçeneğini kullan. iPhone'da Safari'de Paylaş → Ana Ekrana Ekle.</p><p>İlk açılışta internet gerekir; çevrimdışı hazır durumu göründüğünde bağlantısız çalışabilirsin.</p><button class="primary" id="closeInstall">Tamam</button></dialog>
+<dialog id="installDialog" aria-labelledby="installTitle"><div class="install-title"><img src="./icons/icon-192.png" alt="" width="56" height="56"><div><h2 id="installTitle">Uygulamayı yükle</h2><p>Öğrenmeyi Seviyorum</p></div></div><div id="iosGuide" hidden><p>iPhone veya iPad'de bu sayfayı Safari'de aç ve şu adımları izle:</p><ol class="install-steps"><li><span class="install-step-icon ios-share" aria-hidden="true">⇧</span><div><strong>Paylaş'a dokun</strong><p>Safari araç çubuğunda kareden çıkan ok simgesini ara. Bazı sürümlerde önce sayfa menüsünü açman gerekir.</p></div></li><li><span class="install-step-icon" aria-hidden="true">⊞</span><div><strong>Ana Ekrana Ekle</strong><p>Paylaşım listesini aşağı kaydır ve bu seçeneğe dokun.</p></div></li><li><span class="install-step-icon" aria-hidden="true">✓</span><div><strong>Ekle'ye dokun</strong><p>Varsa “Web Uygulaması Olarak Aç” seçeneğini etkinleştir, ardından Ekle'yi seç.</p></div></li></ol><p class="small muted">iOS güvenlik kuralları gereği bu adımları sen tamamlamalısın.</p></div><div id="otherGuide" hidden><p>Tarayıcının menüsünü aç, “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini ara. Tarayıcın bu seçeneği sunmuyorsa sayfayı destekleyen bir tarayıcıda aç.</p></div><p class="small muted">İlk açılışta internet gerekir. Çevrimdışı hazır mesajından sonra içerikleri bağlantısız kullanabilirsin.</p><button class="primary wide" id="closeInstall">Tamam</button></dialog>
 <noscript>Bu uygulamayı kullanmak için JavaScript açık olmalıdır.</noscript>
 </body></html>

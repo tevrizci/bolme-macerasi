@@ -1,7 +1,15 @@
-# Öğrenmeyi Seviyorum · v3.0
+# Öğrenmeyi Seviyorum · v3.1
 
 4. sınıf öğrencileri için Türkçe, statik, mobil uyumlu öğrenme uygulaması.
 Canlı uygulama: https://tevrizci.github.io/bolme-macerasi/
+
+## v3.1 yenilikleri
+
+- 2026–2027 eğitim yılı 4. sınıf programı esas alınmıştır. MEB'in kademeli geçiş duyurusuna göre bu yılda yeni Türkiye Yüzyılı Maarif Modeli ilkokul 1–3. sınıflarda uygulanır; 4. sınıfta önceki öğretim programı sürmektedir.
+- 29 konu/ünite, 173 özgün soru: Türkçe 40, matematik 35, fen 49, sosyal 49. Her konu testi havuzdan 5, karışık test 10 soru seçer. Türkçe metin soruları özgün kısa metinler içerir.
+- Önceki 12 matematik alıştırması ve dünya keşfi korunur. Matematik testlerinin ve Türkçe testlerinin sonuçları veli paneline kaydedilir.
+- iPhone/iPad'de Türkçe görsel kurulum rehberi; destekleyen Chromium tarayıcılarında yerel kurulum istemi; kurulu modda yükleme düğmesi gizlenir. İlk kurulum önerisi kapatılabilir. iOS kurulumunun son adımları kullanıcı tarafından yapılır.
+- MEB program bağlantıları: [data/SOURCES.md](data/SOURCES.md). Özgün yardımcı alıştırmalar; resmî MEB materyali veya tüm kazanımları kapsayan ders kitabı değildir.
 
 ## v3.0 yenilikleri
 

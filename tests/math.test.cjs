@@ -66,3 +66,8 @@ assert.throws(()=>sandbox.normalized({version:2}));
 const invalid=sandbox.normalized({...old,history:[{...old.history[0],equation:"<script>alert(1)</script>"}]});
 assert.equal(invalid.history[0].equation,"");
 console.log("PASS: 4.000 arithmetic questions + v1 migration and unsafe backup validation.");
+
+const eduRecord=subject=>({subject,topic:"Konu",correct:3,total:5,date:"2026-12-30T10:00:00.000Z"});
+const newRecord=sandbox.normalized({...old,quizHistory:["science","social","turkish","math","invalid"].map(eduRecord),visited:["TR","JP","TR"]});
+assert.equal(newRecord.quizHistory.length,4);assert.equal(newRecord.visited.length,2);assert.equal(newRecord.solved,4);
+console.log("PASS: old and new subject history migration.");

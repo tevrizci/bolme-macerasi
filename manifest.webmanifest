@@ -2,7 +2,7 @@
   "id":"./",
   "name":"Öğrenmeyi Seviyorum",
   "short_name":"Öğreniyorum",
-  "description":"4. sınıf için Türkçe matematik, fen bilimleri, sosyal bilgiler ve dünya keşif uygulaması.",
+  "description":"4. sınıf için matematik, Türkçe, fen bilimleri, sosyal bilgiler ve dünya keşif uygulaması.",
   "lang":"tr",
   "start_url":"./",
   "scope":"./",
